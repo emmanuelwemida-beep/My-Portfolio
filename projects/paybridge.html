@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayBridge: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="One payments API for Paystack and Flutterwave, with automatic failover, exactly-once webhooks and a double-entry ledger.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/paybridge">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PayBridge, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="One payments API for Paystack and Flutterwave, with automatic failover, exactly-once webhooks and a double-entry ledger.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/paybridge">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">PayBridge</h1>
+          <p class="case-tagline">One payments API for Paystack and Flutterwave, with automatic failover, exactly-once webhooks and a double-entry ledger.</p>
+          <dl class="case-facts"><dt>Type</dt><dd>Payments API for online businesses</dd><dt>Providers</dt><dd>Paystack and Flutterwave</dd><dt>Tests</dt><dd>32 integration tests</dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/emmanuelwemida-beep/paybridge" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20PayBridge">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>POST /v1/payments
+Idempotency-Key: order-1042
+
+{ &quot;amount&quot;: 500000, &quot;currency&quot;: &quot;NGN&quot;,
+  &quot;email&quot;: &quot;buyer@example.com&quot; }
+
+201 Created
+{ &quot;reference&quot;: &quot;pb_6f1c2a9d04be37e51a2c&quot;,
+  &quot;status&quot;: &quot;pending&quot;,
+  &quot;provider&quot;: &quot;flutterwave&quot;,
+  &quot;attempts&quot;: [
+    { &quot;provider&quot;: &quot;paystack&quot;, &quot;ok&quot;: false },
+    { &quot;provider&quot;: &quot;flutterwave&quot;, &quot;ok&quot;: true }
+  ] }</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>If you sell online in Nigeria, a payment outage is lost revenue. Many businesses integrate both Paystack and Flutterwave for that reason, and end up maintaining two integrations, two webhook formats and two ways of writing amounts.</p><p>PayBridge gives a business one API. It picks a provider, switches to the other one automatically when the first is down, confirms every payment on the server, and records every naira in a ledger the business can check at any time.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Automatic failover</h3><p>If Paystack times out or returns an error, the same payment starts on Flutterwave instead. Every attempt is recorded on the payment.</p></article><article class="highlight"><h3>No double charges from retries</h3><p>Apps can send an Idempotency-Key. A retried request gets the original answer instead of creating a second payment.</p></article><article class="highlight"><h3>Every webhook counted once</h3><p>Paystack signatures are checked with HMAC-SHA512 and Flutterwave payments are confirmed with its API. A webhook delivered twice is only applied once.</p></article><article class="highlight"><h3>Books that always balance</h3><p>Payments, fees and refunds are double-entry transactions. Balances come from the ledger, and an integrity check proves debits equal credits.</p></article><article class="highlight"><h3>Refunds that can&#x27;t overpay</h3><p>Full or partial refunds reserve the amount atomically first, so two refunds at once can never return more than was paid.</p></article><article class="highlight"><h3>Signed notifications to the business</h3><p>The business&#x27;s own server receives signed payment.succeeded, payment.failed and payment.refunded events, retried with backoff until they land.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>The business starts a payment</h3><p>One request with the amount in kobo, the customer&#x27;s email and an optional Idempotency-Key.</p></li><li><h3>PayBridge picks a provider</h3><p>It tries Paystack first (or the order you configure). If Paystack is down, it starts the payment on Flutterwave.</p></li><li><h3>The customer pays</h3><p>They are sent to the provider&#x27;s checkout page. Nothing is marked paid yet.</p></li><li><h3>The provider confirms</h3><p>A signed webhook arrives. PayBridge checks the signature, the amount and the currency, and applies it exactly once.</p></li><li><h3>The money is recorded and the business is told</h3><p>The payment and the provider&#x27;s fee are booked in the ledger, and the business&#x27;s server gets a signed event.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="under-title">
+      <div class="wrap case-grid">
+        <h2 id="under-title">Under the hood</h2>
+        <div class="case-body">
+          <div class="flow" role="img" aria-label="Request flow for PayBridge"><div class="flow-col"><div class="flow-node">Online store or app<small>One integration</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node flow-core">PayBridge<small>Express API, routing and failover</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node">Paystack<small>Primary provider</small></div><div class="flow-node">Flutterwave<small>Automatic failover</small></div><div class="flow-node">MongoDB<small>Payments and ledger</small></div><div class="flow-node">Business webhook<small>Signed events with retries</small></div></div></div>
+          <h3 class='case-sub'>Key endpoints</h3><ul class="routes"><li><span class="verb">POST</span><code>/v1/payments</code><span class="desc">Starts a payment, with failover and Idempotency-Key support.</span></li><li><span class="verb">POST</span><code>/webhooks/paystack</code><span class="desc">Verifies the HMAC-SHA512 signature and applies the event once.</span></li><li><span class="verb">POST</span><code>/v1/payments/:reference/refunds</code><span class="desc">Refunds all or part of a payment without ever overpaying.</span></li><li><span class="verb">GET</span><code>/v1/balance</code><span class="desc">The business&#x27;s balance per currency, computed from the ledger.</span></li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Mongoose</li><li>Paystack</li><li>Flutterwave</li><li>Zod</li><li>HMAC signatures</li><li>GitHub Actions</li></ul>
+          <p class="proof">32 integration tests cover failover, idempotency, forged and duplicate webhooks, refund races, ledger balance and webhook retries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="tickethub.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">TicketHub</span>
+          <span class="next-card">Sell event tickets without overselling, hand out QR tickets, and let each one through the door exactly once.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

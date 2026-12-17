@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuthKit: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="A drop-in authentication API: email verification, rotating refresh tokens with theft detection, lockout, password reset and roles.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/authkit">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AuthKit, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="A drop-in authentication API: email verification, rotating refresh tokens with theft detection, lockout, password reset and roles.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/authkit">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">AuthKit</h1>
+          <p class="case-tagline">A drop-in authentication API: email verification, rotating refresh tokens with theft detection, lockout, password reset and roles.</p>
+          <dl class="case-facts"><dt>Type</dt><dd>Authentication service</dd><dt>Tests</dt><dd>10 integration tests</dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/emmanuelwemida-beep/authkit" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20AuthKit">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>POST /auth/refresh
+{ &quot;refreshToken&quot;: &quot;&lt;an already-used token&gt;&quot; }
+
+401 Unauthorized
+{ &quot;error&quot;: {
+    &quot;code&quot;: &quot;token_reused&quot;,
+    &quot;message&quot;: &quot;This session was ended because
+      an old token was used again.&quot; } }</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>Every app needs login, and it is easy to get subtly wrong: sessions that can&#x27;t be revoked, tokens that work forever once copied, error messages that reveal which emails have accounts.</p><p>AuthKit is a ready-made authentication service an app can sit behind. It handles sign-up with email verification, secure sessions, password resets and admin roles, and gets the security details right.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Stolen tokens are caught</h3><p>Refresh tokens rotate on every use. If an old one is used again, the whole session is ended.</p></article><article class="highlight"><h3>Brute-force protection</h3><p>Five wrong passwords lock the account for 15 minutes.</p></article><article class="highlight"><h3>No account discovery</h3><p>Unknown emails and wrong passwords get the same answer, in the same time.</p></article><article class="highlight"><h3>Log out everywhere</h3><p>One call ends every session and every live access token.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>Sign up and verify</h3><p>A single-use verification link is emailed; login waits until it is used.</p></li><li><h3>Log in</h3><p>A short-lived access token and a longer-lived refresh token are issued.</p></li><li><h3>Stay signed in safely</h3><p>Each refresh swaps the token for a new one; reuse of an old token revokes the session.</p></li><li><h3>Recover access</h3><p>A one-hour, single-use reset link changes the password and signs out every other device.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>JWT</li><li>bcrypt</li><li>Nodemailer</li></ul>
+          <p class="proof">10 integration tests cover verification, rotation and reuse detection, logout, lockout, resets and roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="hooklog.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">HookLog</span>
+          <span class="next-card">Capture webhooks exactly as they arrive, check their signatures, watch them live and replay them anywhere.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

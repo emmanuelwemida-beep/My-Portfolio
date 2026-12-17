@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="The backend for an on-demand delivery app: nearest-rider matching, timed offers, live tracking and code-verified drop-off.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/dispatch">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dispatch, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="The backend for an on-demand delivery app: nearest-rider matching, timed offers, live tracking and code-verified drop-off.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/dispatch">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">Dispatch</h1>
+          <p class="case-tagline">The backend for an on-demand delivery app: nearest-rider matching, timed offers, live tracking and code-verified drop-off.</p>
+          <dl class="case-facts"><dt>Type</dt><dd>Logistics API for delivery apps</dd><dt>Real time</dt><dd>Socket.IO tracking and job offers</dd><dt>Tests</dt><dd>16 integration and Socket.IO tests on real Lagos coordinates</dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/emmanuelwemida-beep/dispatch" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20Dispatch">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>// The nearest free rider gets the job
+socket.on(&#x27;offer:new&#x27;, (offer) =&gt; …)
+
+{ &quot;orderId&quot;: &quot;…&quot;,
+  &quot;pickupDistanceKm&quot;: 2.4,
+  &quot;distanceKm&quot;: 13.1,
+  &quot;price&quot;: 245000,
+  &quot;currency&quot;: &quot;NGN&quot;,
+  &quot;expiresAt&quot;: &quot;…+30s&quot; }</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>A delivery business lives or dies on how fast a rider accepts a job and how much the customer trusts the process. Customers want a price up front and a rider moving on a map. Riders want jobs close to them. The business needs a rider never to be given two jobs at once.</p><p>Dispatch prices each delivery by distance, offers it to the nearest available rider, moves on to the next one if they decline or don&#x27;t answer in 30 seconds, streams the rider&#x27;s location to the customer, and only completes the delivery when the rider enters the customer&#x27;s 4-digit code.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Nearest rider first</h3><p>Riders are matched by real distance from the pickup, within a radius, skipping anyone offline or whose phone stopped reporting a location.</p></article><article class="highlight"><h3>Offers that move on</h3><p>A rider has 30 seconds to accept. A decline or a timeout passes the job to the next nearest rider automatically.</p></article><article class="highlight"><h3>No double-booking</h3><p>A rider&#x27;s status changes only through conditional updates, so two deliveries can never claim the same rider.</p></article><article class="highlight"><h3>Live tracking</h3><p>Customers watch status changes and the rider&#x27;s position update on their map over Socket.IO.</p></article><article class="highlight"><h3>Proof of delivery</h3><p>A random 4-digit code is shown only to the customer. The rider can&#x27;t complete the job without it.</p></article><article class="highlight"><h3>A strict delivery lifecycle</h3><p>Searching, assigned, picked up, delivered or cancelled, with every step checked and written to a timeline.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>The customer gets a price</h3><p>Distance-based pricing with a base fare, a per-km rate and a minimum fare.</p></li><li><h3>Dispatch finds the nearest rider</h3><p>It searches a box around the pickup, measures exact distances, and offers the job to the closest free rider.</p></li><li><h3>The rider accepts, or the job moves on</h3><p>Accept within 30 seconds, or the offer goes to the next nearest rider.</p></li><li><h3>The customer watches it happen</h3><p>Status changes and the rider&#x27;s location stream to the customer&#x27;s app in real time.</p></li><li><h3>Drop-off is confirmed with a code</h3><p>The rider enters the customer&#x27;s code to mark the delivery done, and is free for the next job.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="under-title">
+      <div class="wrap case-grid">
+        <h2 id="under-title">Under the hood</h2>
+        <div class="case-body">
+          <div class="flow" role="img" aria-label="Request flow for Dispatch"><div class="flow-col"><div class="flow-node">Customer app<small>Quote, request, live map</small></div><div class="flow-node">Rider app<small>Offers, status, location</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node flow-core">Dispatch API<small>REST and Socket.IO on one port</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node">Matching<small>Nearest free rider, timed offers</small></div><div class="flow-node">MongoDB<small>Riders, deliveries, timelines</small></div><div class="flow-node">Sweeper<small>Expired offers and retries</small></div></div></div>
+          <h3 class='case-sub'>Key endpoints</h3><ul class="routes"><li><span class="verb">POST</span><code>/api/deliveries</code><span class="desc">Prices the trip and offers it to the nearest available rider.</span></li><li><span class="verb">POST</span><code>/api/deliveries/:id/accept</code><span class="desc">The offered rider takes the job within the time limit.</span></li><li><span class="verb">PUT</span><code>/api/riders/me/location</code><span class="desc">Rider location ping, streamed to the customer during a job.</span></li><li><span class="verb">POST</span><code>/api/deliveries/:id/deliver</code><span class="desc">Completes the delivery with the customer&#x27;s 4-digit code.</span></li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Mongoose</li><li>Socket.IO</li><li>JWT</li><li>Geolocation (haversine)</li><li>GitHub Actions</li></ul>
+          <p class="proof">16 tests use real Lagos locations (Yaba, Ebute Metta, Surulere, Ikeja, Lekki) to check matching, hand-offs, the lifecycle and live events.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="shortly.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">Shortly</span>
+          <span class="next-card">Short links with click analytics by day, source, device and country, and a QR code for each.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortly: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="A link shortener with real analytics: clicks by day, source, device and country, plus custom slugs, expiry and QR codes.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/shortly">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shortly, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="A link shortener with real analytics: clicks by day, source, device and country, plus custom slugs, expiry and QR codes.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/shortly">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">Shortly</h1>
+          <p class="case-tagline">A link shortener with real analytics: clicks by day, source, device and country, plus custom slugs, expiry and QR codes.</p>
+          <dl class="case-facts"><dt>Type</dt><dd>Marketing tool and API</dd><dt>Tests</dt><dd>9 integration tests</dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/emmanuelwemida-beep/shortly" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20Shortly">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>GET /api/links/launch-day/stats
+
+{ &quot;totalClicks&quot;: 4,
+  &quot;referrers&quot;: [
+    { &quot;referrer&quot;: &quot;twitter.com&quot;, &quot;clicks&quot;: 2 } ],
+  &quot;devices&quot;: [
+    { &quot;device&quot;: &quot;mobile&quot;, &quot;clicks&quot;: 2 },
+    { &quot;device&quot;: &quot;desktop&quot;, &quot;clicks&quot;: 2 } ],
+  &quot;countries&quot;: [
+    { &quot;country&quot;: &quot;NG&quot;, &quot;clicks&quot;: 3 } ] }</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>Marketers and small businesses share links everywhere: WhatsApp, Instagram bios, flyers. They want to know which of those actually brings people in.</p><p>Shortly turns a long link into a short one and shows who clicked it, when, from where and on what device. It ignores link-preview bots so the numbers are real, and gives every link a QR code for print.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Clicks you can trust</h3><p>WhatsApp, Slack and search-engine previews follow the link but aren&#x27;t counted.</p></article><article class="highlight"><h3>Useful breakdowns</h3><p>A 30-day daily chart, top sources, devices and countries.</p></article><article class="highlight"><h3>Custom and expiring links</h3><p>Pick your own slug, set an expiry date, or switch a link off.</p></article><article class="highlight"><h3>Safe by default</h3><p>Only http(s) links, no links back to the shortener, and creation is rate-limited.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>Create a link</h3><p>Send the long URL (and an optional custom slug). You get the short link and a private manage token.</p></li><li><h3>Share it</h3><p>Every visit is redirected instantly and recorded with its day, source, device and country.</p></li><li><h3>Read the numbers</h3><p>Use the manage token to see the analytics, download the QR code or remove the link.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>QR codes</li><li>Rate limiting</li></ul>
+          <p class="proof">9 integration tests: slugs, validation, redirects, bot filtering, analytics, expiry and QR codes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="authkit.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">AuthKit</span>
+          <span class="next-card">Sign-up and login done properly: verification emails, rotating refresh tokens, lockout and password reset.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

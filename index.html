@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wemida Emmanuel Omoniyi, Backend Developer (Node.js, Express, MongoDB)</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="Wemida Emmanuel Omoniyi is a backend developer who builds REST and real-time APIs, payment integrations (Stripe, Paystack, Flutterwave, Trolley) and MongoDB data layers with Node.js and Express.">
+  <meta name="author" content="Wemida Emmanuel Omoniyi">
+  <meta name="theme-color" content="#f1f3f2">
+  <!-- Change this URL if your Vercel address or custom domain is different. -->
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wemida Emmanuel Omoniyi, Backend Developer">
+  <meta property="og:description" content="APIs, payments and the data behind them. Node.js, Express, MongoDB.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Wemida Emmanuel Omoniyi",
+    "jobTitle": "Backend Developer",
+    "email": "mailto:darewemida@gmail.com",
+    "url": "https://wemida-emmanuel.vercel.app/",
+    "sameAs": ["https://github.com/emmanuelwemida-beep"],
+    "knowsAbout": ["Node.js", "Express.js", "MongoDB", "Redis", "Socket.IO", "REST APIs", "Stripe", "Paystack", "Flutterwave", "Trolley", "Firebase", "Render", "Postman", "API testing"]
+  }
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#main">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-role">Backend developer working in Node.js, Express and MongoDB</p>
+            <h1 class="hero-name" id="hero-name"><span>Wemida</span> <span>Emmanuel</span> <span>Omoniyi</span></h1>
+            <p class="hero-statement">I build the server side of products: the APIs, the payments and the data behind them.</p>
+            <p class="hero-detail">I design REST and real-time APIs, model data in MongoDB, test every endpoint in Postman, connect apps to Stripe, Paystack, Flutterwave and Trolley for payments and payouts, and ship to production on Render, Vercel and Firebase.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:darewemida@gmail.com">Email me</a>
+              <a class="btn btn-secondary" href="https://github.com/emmanuelwemida-beep" rel="noopener">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                GitHub profile
+              </a>
+              <a class="btn btn-secondary" href="resume.pdf" data-cv hidden>Download CV</a>
+            </div>
+          </div>
+
+          <figure class="portrait">
+            <div class="portrait-frame">
+              <span class="portrait-initials" aria-hidden="true">WE</span>
+              <!-- Add your photo at assets/img/me.jpg (portrait, at least 800×1000). -->
+              <img src="assets/img/me.jpg" alt="Wemida Emmanuel Omoniyi" width="800" height="1000" loading="eager" decoding="async">
+            </div>
+            <figcaption><span class="dot dot-up" aria-hidden="true"></span> Open to backend roles and contract work</figcaption>
+          </figure>
+        </div>
+
+        <!-- Live status board: rows must match the ids in api/status.js -->
+        <section class="status-board" aria-labelledby="status-title">
+          <div class="status-head">
+            <h2 id="status-title">Running in production</h2>
+            <p>My live deployments, checked from this page as you read it.</p>
+          </div>
+          <ul class="status-list" aria-live="polite">
+            <li class="status-row" data-service="cosquest" data-state="checking">
+              <span class="status-dot"><span class="dot" aria-hidden="true"></span></span>
+              <a class="status-name" href="#cosquest">CosQuest</a>
+              <span class="status-host">cosquest-1.onrender.com</span>
+              <span class="status-state" data-state-text>Checking…</span>
+              <span class="status-time" data-time>—</span>
+            </li>
+            <li class="status-row" data-service="five08" data-state="checking">
+              <span class="status-dot"><span class="dot" aria-hidden="true"></span></span>
+              <a class="status-name" href="#five08">508</a>
+              <span class="status-host">five08-group-project.onrender.com</span>
+              <span class="status-state" data-state-text>Checking…</span>
+              <span class="status-time" data-time>—</span>
+            </li>
+            <li class="status-row" data-service="cosplayathon" data-state="checking">
+              <span class="status-dot"><span class="dot" aria-hidden="true"></span></span>
+              <a class="status-name" href="#cosplayathon">Cosplayathon</a>
+              <span class="status-host">cosplayathon.onrender.com</span>
+              <span class="status-state" data-state-text>Checking…</span>
+              <span class="status-time" data-time>—</span>
+            </li>
+          </ul>
+          <div class="status-foot">
+            <span data-checked>Checking now</span>
+            <span>Free-tier services sleep when idle and take up to a minute to wake. <button class="link-button" type="button" data-recheck disabled>Check again</button></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title">Selected work</h2>
+          <p>A production app I built the backend for, and seven projects that show how I approach payments, real-time systems and security.</p>
+        </div>
+
+        <article class="project" id="cosquest" data-repo="COSQUEST">
+          <div class="project-intro">
+            <h3 class="project-title">CosQuest</h3>
+            <p class="project-summary">The backend of a mobile app where cosplayers and fans join factions, sign up for real-world quests and events, and chat, call and post together.</p>
+            <dl class="project-meta"><dt>Role</dt><dd>Main backend developer. I wrote about 70% of the server code.</dd><dt>Product</dt><dd>iOS, Android and web app (Expo), in beta</dd><dt>Scale</dt><dd>399 API routes, 63 MongoDB models, 85 integration test suites</dd><dt>Status</dt><dd><span class="inline-status" data-service-badge="cosquest" data-state="checking"><span class="dot" aria-hidden="true"></span><span data-state-text>Checking…</span></span></dd></dl>
+            <div class="project-links">
+              <a class="btn btn-primary" href="projects/cosquest.html">Read the case study</a>
+              <a class="btn btn-secondary" href="https://cosquest.vercel.app/onboarding" rel="noopener">Open the web app</a>
+              <a class="btn btn-secondary" href="https://github.com/MCJ-events/COSQUEST" rel="noopener">View source</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h4>What I built</h4>
+            <ul class="built-list"><li><strong>Accounts and sign-in.</strong> Google and Apple sign-in, and JWT sessions that end on every device at logout.</li><li><strong>Real-time chat.</strong> Socket.IO with Redis for messages, reactions, receipts and presence, under the same rules as the API.</li><li><strong>Calls on LiveKit.</strong> Group calls, private calls inside a call, and VoIP pushes that ring like a normal phone call.</li><li><strong>Paid tickets with Stripe.</strong> Single-use checkout links, eligibility checks, and tickets issued once from signed webhooks.</li><li><strong>API testing.</strong> The team&#x27;s Postman collection, 128 requests in 11 folders, and 49 of the 85 integration test suites.</li></ul>
+            <h4>How a request moves through it</h4>
+            <div class="flow" role="img" aria-label="Request flow for CosQuest"><div class="flow-col"><div class="flow-node">CosQuest app<small>iOS, Android and web (Expo)</small></div><div class="flow-node">Payments website<small>Stripe Checkout</small></div><div class="flow-node">Admin dashboard<small>Staff only</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node flow-core">Express API and Socket.IO<small>Node.js, REST and WebSockets</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node">MongoDB<small>Users, chats, quests, ledger</small></div><div class="flow-node">Redis<small>Sockets, rate limits, one-time links</small></div><div class="flow-node">Stripe<small>Checkout and signed webhooks</small></div><div class="flow-node">LiveKit<small>Calls and voice rooms</small></div><div class="flow-node">Cloudinary and Expo push<small>Media and notifications</small></div></div></div>
+          </div>
+        </article>
+
+        <div class="work-group" id="products">
+          <h3>Products</h3>
+          <p>Complete backends for real business problems, each with tests and a write-up.</p>
+          <ul class="work-list">
+            <li>
+              <a class="work-row" href="projects/paybridge.html">
+                <span class="work-name">PayBridge</span>
+                <span class="work-card">Accept payments through Paystack and Flutterwave with one integration, and keep selling when one of them is down.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, Mongoose</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+            <li>
+              <a class="work-row" href="projects/tickethub.html">
+                <span class="work-name">TicketHub</span>
+                <span class="work-card">Sell event tickets without overselling, hand out QR tickets, and let each one through the door exactly once.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, Mongoose</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+            <li>
+              <a class="work-row" href="projects/dispatch.html">
+                <span class="work-name">Dispatch</span>
+                <span class="work-card">Match each delivery to the nearest free rider, track them live on the customer&#x27;s map, and confirm drop-off with a code.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, Mongoose</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="work-group" id="tools">
+          <h3>Tools and services</h3>
+          <p>Smaller, focused services that solve one job well.</p>
+          <ul class="work-list">
+            <li>
+              <a class="work-row" href="projects/shortly.html">
+                <span class="work-name">Shortly</span>
+                <span class="work-card">Short links with click analytics by day, source, device and country, and a QR code for each.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, QR codes</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+            <li>
+              <a class="work-row" href="projects/authkit.html">
+                <span class="work-name">AuthKit</span>
+                <span class="work-card">Sign-up and login done properly: verification emails, rotating refresh tokens, lockout and password reset.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, JWT</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+            <li>
+              <a class="work-row" href="projects/hooklog.html">
+                <span class="work-name">HookLog</span>
+                <span class="work-card">Capture webhooks exactly as they arrive, check their signatures, watch them live and replay them anywhere.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, Server-Sent Events</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+            <li>
+              <a class="work-row" href="projects/payoutslite.html">
+                <span class="work-name">PayoutsLite</span>
+                <span class="work-card">Track what each creator earns and pay everyone who is due in one Trolley batch.</span>
+                <span class="work-tags">Node.js, Express 5, MongoDB, Trolley</span>
+                <span class="work-more">Case study</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="also-live">
+          <h3>Also deployed</h3>
+          <ul class="also-list">
+            <li id="five08" data-repo="five08-group-project">
+              <span class="also-name">508</span>
+              <span class="also-desc">Team project: website on Vercel, API on Render</span>
+              <span class="inline-status" data-service-badge="five08" data-state="checking"><span class="dot" aria-hidden="true"></span><span data-state-text>Checking…</span></span>
+              <span class="also-links"><a href="https://508-group-project.vercel.app/" rel="noopener">Website</a><a href="https://five08-group-project.onrender.com" rel="noopener">API</a></span>
+            </li>
+            <li id="cosplayathon" data-repo="cosplayathon">
+              <span class="also-name">Cosplayathon</span>
+              <span class="also-desc">Web app</span>
+              <span class="inline-status" data-service-badge="cosplayathon" data-state="checking"><span class="dot" aria-hidden="true"></span><span data-state-text>Checking…</span></span>
+              <span class="also-links"><a href="https://cosplayathon.onrender.com" rel="noopener">Open live site</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="more-work" data-repos hidden>
+          <h3>More on GitHub</h3>
+          <ul class="repo-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="stack-title">Stack</h2>
+          <p>The tools I reach for, grouped by the job they do.</p>
+        </div>
+        <dl class="stack-grid">
+          <div class="stack-group">
+            <dt>Language and runtime</dt>
+            <dd><strong>JavaScript</strong> on <strong>Node.js</strong></dd>
+          </div>
+          <div class="stack-group">
+            <dt>APIs</dt>
+            <dd><strong>Express.js</strong> for REST APIs, with express-validator, rate limiting and centralised error handling. <strong>Socket.IO</strong> for real-time features</dd>
+          </div>
+          <div class="stack-group">
+            <dt>Data</dt>
+            <dd><strong>MongoDB</strong> with <strong>Mongoose</strong>, <strong>Redis</strong> for caching, rate limits and pub/sub, <strong>Firebase</strong> where managed auth or real-time data fits better</dd>
+          </div>
+          <div class="stack-group">
+            <dt>Payments and payouts</dt>
+            <dd><strong>Stripe</strong>, <strong>Paystack</strong> and <strong>Flutterwave</strong> for collecting payments, <strong>Trolley</strong> for paying people out</dd>
+          </div>
+          <div class="stack-group">
+            <dt>Auth and security</dt>
+            <dd><strong>JWT</strong> sessions, <strong>Google</strong> and <strong>Apple</strong> OAuth, bcrypt password hashing, signed webhooks</dd>
+          </div>
+          <div class="stack-group">
+            <dt>Media, calls and push</dt>
+            <dd><strong>Cloudinary</strong> for images and video, <strong>LiveKit</strong> for voice and video calls, <strong>Expo</strong> push notifications</dd>
+          </div>
+          <div class="stack-group">
+            <dt>API testing</dt>
+            <dd><strong>Postman</strong> collections and environments, with test scripts that save tokens and IDs so requests chain together. Automated integration tests on throwaway <strong>MongoDB</strong> and <strong>Redis</strong></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Hosting</dt>
+            <dd><strong>Render</strong> for production APIs: web services, environment settings, health checks and <code>render.yaml</code> Blueprints. <strong>Vercel</strong> for sites and serverless functions, <strong>Firebase</strong></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Delivery</dt>
+            <dd><strong>Git</strong> and <strong>GitHub</strong>, <strong>GitHub Actions</strong> for tests on every push, <strong>Docker</strong></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATES ============ -->
+    <section class="section" id="certificates" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="certs-title">Training and certificates</h2>
+          <p>Formal training at New Horizons, alongside the production work above.</p>
+        </div>
+        <div class="certs">
+          <figure class="cert">
+            <a class="cert-image" href="assets/certs/new-horizons-backend-2025.jpg" rel="noopener">
+              <img src="assets/certs/new-horizons-backend-2025.jpg" alt="New Horizons certificate of completion: Full Stack Software Development (Back End), Wemida Emmanuel Omoniyi, August 2025" width="1400" height="991" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <h3>Full Stack Software Development (Back End)</h3>
+              <dl class="cert-meta">
+                <dt>Issued by</dt><dd>New Horizons</dd>
+                <dt>Completed</dt><dd>August 2025</dd>
+                <dt>Certificate no.</dt><dd>NHN 72181</dd>
+              </dl>
+            </figcaption>
+          </figure>
+          <figure class="cert">
+            <a class="cert-image" href="assets/certs/new-horizons-web-design-2024.jpg" rel="noopener">
+              <img src="assets/certs/new-horizons-web-design-2024.jpg" alt="New Horizons certificate of completion: Web Design, Wemida Emmanuel Omoniyi, November 2024" width="1400" height="991" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <h3>Web Design</h3>
+              <dl class="cert-meta">
+                <dt>Issued by</dt><dd>New Horizons</dd>
+                <dt>Completed</dt><dd>November 2024</dd>
+                <dt>Certificate no.</dt><dd>NHN 66587</dd>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRINCIPLES ============ -->
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="approach-title">How I build backends</h2>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <h3>Money moves only after the server confirms it</h3>
+            <p>A payment counts when the provider's signed webhook says so, never because the browser came back to a success page. Each event is handled exactly once, so a retried webhook can't issue the same ticket twice.</p>
+          </article>
+          <article class="principle">
+            <h3>One set of rules for REST and real time</h3>
+            <p>A WebSocket push follows the same access rules as the API behind it. If a person can't fetch a message, they don't get it live either.</p>
+          </article>
+          <article class="principle">
+            <h3>Sessions you can actually end</h3>
+            <p>Logging out or changing a password invalidates every token for that account at once, on every device, instead of waiting for tokens to expire.</p>
+          </article>
+          <article class="principle">
+            <h3>Features ship with their tests</h3>
+            <p>I test against real, throwaway MongoDB and Redis instances rather than mocks, and nothing deploys unless the whole suite passes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-head">
+            <h2 id="contact-title">Contact</h2>
+            <p>I'm open to backend roles and freelance API work. Email is the fastest way to reach me.</p>
+          </div>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+          <div class="contact-actions">
+            <button class="btn btn-secondary" type="button" data-copy-email>Copy email</button>
+            <a class="btn btn-secondary" href="resume.pdf" data-cv hidden>Download CV</a>
+          </div>
+          <ul class="contact-facts">
+            <li>GitHub: <a href="https://github.com/emmanuelwemida-beep" rel="noopener">github.com/emmanuelwemida-beep</a></li>
+            <li>Time zone: West Africa Time (UTC+1)</li>
+          </ul>
+        </div>
+
+        <form class="form" data-contact-form novalidate>
+          <div class="field" data-field="name">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="message">
+            <label for="message">What are you building?</label>
+            <textarea id="message" name="message" required maxlength="5000"></textarea>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-row">
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="form-status" data-form-status role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayoutsLite: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="Creator earnings and payouts through Trolley: refund-window holds, minimums, batched payouts and webhook settlement.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/payoutslite">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PayoutsLite, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="Creator earnings and payouts through Trolley: refund-window holds, minimums, batched payouts and webhook settlement.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/payoutslite">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">PayoutsLite</h1>
+          <p class="case-tagline">Creator earnings and payouts through Trolley: refund-window holds, minimums, batched payouts and webhook settlement.</p>
+          <dl class="case-facts"><dt>Type</dt><dd>Marketplace payouts service</dd><dt>Tests</dt><dd>7 integration tests</dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/emmanuelwemida-beep/payoutslite" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20PayoutsLite">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>GET /api/creators/:id/balance
+
+{ &quot;currency&quot;: &quot;USD&quot;,
+  &quot;pending&quot;: 2500,
+  &quot;available&quot;: 12000,
+  &quot;inPayout&quot;: 5000,
+  &quot;paid&quot;: 48000 }</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>Course platforms, creator marketplaces and affiliate programs take money from customers and pay it out to many people, often in other countries. Paying too early risks refunds; paying twice is lost money.</p><p>PayoutsLite records what each creator earns, holds it through the refund window, pays everyone above the minimum in one Trolley batch, and settles each payment when Trolley confirms it. Bank details and tax forms stay inside Trolley.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Refund window built in</h3><p>Earnings wait a set number of days before they can be paid.</p></article><article class="highlight"><h3>Never pays twice</h3><p>Each earning is claimed with a conditional update, even if two payout runs overlap.</p></article><article class="highlight"><h3>Failures go back to the balance</h3><p>A refused batch or a returned payment puts the money back, with the reason.</p></article><article class="highlight"><h3>Easy onboarding</h3><p>One call creates the Trolley recipient and a signed link to Trolley&#x27;s onboarding form.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>Record earnings</h3><p>The platform sends each sale with its own id, so sending it twice is safe.</p></li><li><h3>Wait out the refund window</h3><p>Earnings move from pending to available after the hold period.</p></li><li><h3>Run payouts</h3><p>Everyone above the minimum is paid in a single Trolley batch.</p></li><li><h3>Settle from webhooks</h3><p>Trolley&#x27;s signed webhooks mark payouts paid, or return failed ones to the balance.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Trolley</li><li>HMAC signatures</li></ul>
+          <p class="proof">7 integration tests: request signing, idempotent earnings, minimums, batching and webhook settlement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="cosquest.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">CosQuest</span>
+          <span class="next-card">Social app and ticketed events platform: chat, group calls and Stripe-paid quests, in one API.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

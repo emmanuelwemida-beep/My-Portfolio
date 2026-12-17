@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CosQuest: case study by Wemida Emmanuel Omoniyi</title>
+  <meta name="claude:search" content="Preview of a backend developer portfolio: a large name headline with a portrait, a live status board for deployed services, project case studies with API examples and request-flow diagrams, a grouped tech stack, training certificates and a contact form. Navy ink on a cool light grey page.">
+  <meta name="description" content="The backend of a mobile app where cosplayers and fans join factions, sign up for real-world quests and events, and chat, call and post together.">
+  <link rel="canonical" href="https://wemida-emmanuel.vercel.app/projects/cosquest">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CosQuest, by Wemida Emmanuel Omoniyi">
+  <meta property="og:description" content="The backend of a mobile app where cosplayers and fans join factions, sign up for real-world quests and events, and chat, call and post together.">
+  <meta property="og:url" content="https://wemida-emmanuel.vercel.app/projects/cosquest">
+  <meta property="og:image" content="https://wemida-emmanuel.vercel.app/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Wemida Emmanuel Omoniyi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#stack">Stack</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <section class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back-link" href="../index.html#work">All work</a>
+          <h1 class="case-title">CosQuest</h1>
+          <p class="case-tagline">The backend of a mobile app where cosplayers and fans join factions, sign up for real-world quests and events, and chat, call and post together.</p>
+          <dl class="case-facts"><dt>Role</dt><dd>Main backend developer. I wrote about 70% of the server code.</dd><dt>Product</dt><dd>iOS, Android and web app (Expo), in beta</dd><dt>Scale</dt><dd>399 API routes, 63 MongoDB models, 85 integration test suites</dd><dt>Status</dt><dd><span class="inline-status" data-service-badge="cosquest" data-state="checking"><span class="dot" aria-hidden="true"></span><span data-state-text>Checking…</span></span></dd></dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://cosquest.vercel.app/onboarding" rel="noopener">Open the web app</a><a class="btn btn-secondary" href="https://github.com/MCJ-events/COSQUEST" rel="noopener">View source</a>
+            <a class="btn btn-secondary" href="mailto:darewemida@gmail.com?subject=Project%20like%20CosQuest">Talk to me about a project like this</a>
+          </div>
+        </div>
+        <figure class="code-sample">
+          <figcaption>Example</figcaption>
+          <pre><code>// Live updates use the same token as the REST API
+socket.emit(&#x27;conversation:join&#x27;, chatId, ack)
+
+socket.on(&#x27;message:new&#x27;, ({ conversationId, message }) =&gt; …)
+socket.on(&#x27;message:reaction&#x27;, ({ messageId, reactions }) =&gt; …)
+socket.on(&#x27;call:incoming&#x27;, ({ call, invitedBy }) =&gt; …)
+socket.on(&#x27;session:revoked&#x27;, ({ reason }) =&gt; …)</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="what-title">
+      <div class="wrap case-grid">
+        <h2 id="what-title">What it does</h2>
+        <div class="case-body case-lede"><p>CosQuest needed one backend to run two businesses at once: a social app with a feed, live chat and group voice calls, and a ticketed events company that sells paid entry to real-world quests and pays out prizes.</p><p>Both sides share the same members, so a mistake in one shows up in the other. A chat message must never reach someone who has left the group. A ticket must never be sold twice. Every cent of entry fees must be accounted for until the prize is paid.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hl-title">
+      <div class="wrap case-grid">
+        <h2 id="hl-title">Highlights</h2>
+        <div class="case-body highlights"><article class="highlight"><h3>Real-time chat that respects permissions</h3><p>A Socket.IO layer with a Redis adapter for messages, reactions, read receipts, typing and presence. Live pushes apply the same membership rules as the REST API.</p></article><article class="highlight"><h3>Group calls on LiveKit</h3><p>Ringing, group calls, private one-to-one calls inside a group call, and webhooks that notice when a phone drops. VoIP pushes make calls ring like a normal phone call.</p></article><article class="highlight"><h3>Paid tickets with Stripe</h3><p>Checkout through a single-use signed link, an age and region eligibility check before every purchase, and tickets issued only from Stripe&#x27;s signed webhook, exactly once.</p></article><article class="highlight"><h3>Sign-in that can be revoked</h3><p>Email or username, Google and Apple sign-in, and sessions that end on every device the moment someone logs out or changes their password.</p></article><article class="highlight"><h3>A ledger for every cent</h3><p>Each ticket sale is booked to the quest&#x27;s prize pool in a double-entry ledger that the finance team can audit.</p></article><article class="highlight"><h3>Tested before it ships</h3><p>I wrote 49 of the 85 integration test suites and the team&#x27;s Postman collection: 128 requests in 11 folders, with scripts that capture tokens and IDs as you go. Nothing deploys unless the suites pass.</p></article></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="wrap case-grid">
+        <h2 id="how-title">How it works</h2>
+        <ol class="case-body steps"><li><h3>The app talks to one API</h3><p>Members use the iOS and Android app; staff use the admin dashboard; payments happen on a small website. All three call the same Express API.</p></li><li><h3>REST for actions, WebSockets for live updates</h3><p>Posting, joining a quest or starting a call is a REST request. The result reaches everyone affected over Socket.IO, through Redis so it works across servers.</p></li><li><h3>Money goes through Stripe and the ledger</h3><p>A purchase starts with an eligibility check and a signed, single-use checkout link. Stripe&#x27;s signed webhook confirms the payment, the ticket is issued once, and the sale is booked to the ledger.</p></li><li><h3>Media and calls use specialist services</h3><p>Images and reels go to Cloudinary, calls run on LiveKit, and notifications go out through Expo to Apple and Google.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="under-title">
+      <div class="wrap case-grid">
+        <h2 id="under-title">Under the hood</h2>
+        <div class="case-body">
+          <div class="flow" role="img" aria-label="Request flow for CosQuest"><div class="flow-col"><div class="flow-node">CosQuest app<small>iOS, Android and web (Expo)</small></div><div class="flow-node">Payments website<small>Stripe Checkout</small></div><div class="flow-node">Admin dashboard<small>Staff only</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node flow-core">Express API and Socket.IO<small>Node.js, REST and WebSockets</small></div></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div><div class="flow-col"><div class="flow-node">MongoDB<small>Users, chats, quests, ledger</small></div><div class="flow-node">Redis<small>Sockets, rate limits, one-time links</small></div><div class="flow-node">Stripe<small>Checkout and signed webhooks</small></div><div class="flow-node">LiveKit<small>Calls and voice rooms</small></div><div class="flow-node">Cloudinary and Expo push<small>Media and notifications</small></div></div></div>
+          <h3 class='case-sub'>Key endpoints</h3><ul class="routes"><li><span class="verb">POST</span><code>/api/auth/oauth/exchange</code><span class="desc">Swaps the short-lived code from Google or Apple sign-in for a CosQuest session.</span></li><li><span class="verb">POST</span><code>/api/payments/handoff</code><span class="desc">Checks eligibility, then issues a single-use link to the payments website.</span></li><li><span class="verb">POST</span><code>/api/stripe/webhook</code><span class="desc">Verifies Stripe&#x27;s signature over the raw body and fulfils each event once.</span></li><li><span class="verb">POST</span><code>/api/calls/:callId/private</code><span class="desc">Starts a private one-to-one call between two people already in a group call.</span></li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="built-title">
+      <div class="wrap case-grid">
+        <h2 id="built-title">Built with</h2>
+        <div class="case-body">
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mongoose</li><li>Redis</li><li>Socket.IO</li><li>Stripe</li><li>LiveKit</li><li>Cloudinary</li><li>JWT</li><li>Google and Apple OAuth</li><li>Expo push</li><li>Postman</li><li>Render</li></ul>
+          <p class="proof">85 integration test suites run on every push to main; I wrote 49 of them, plus a 128-request Postman collection for the whole API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="wrap next-grid">
+        <a class="next-link" href="paybridge.html">
+          <span class="next-label">Next project</span>
+          <span class="next-name">PayBridge</span>
+          <span class="next-card">Accept payments through Paystack and Flutterwave with one integration, and keep selling when one of them is down.</span>
+        </a>
+        <div class="next-contact">
+          <p>Need a backend like this for your product?</p>
+          <a class="contact-email" href="mailto:darewemida@gmail.com">darewemida@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Wemida Emmanuel Omoniyi. Built with plain HTML, CSS and three Node.js serverless functions on Vercel.</p>
+      <ul>
+        <li><a href="https://github.com/emmanuelwemida-beep" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:darewemida@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
